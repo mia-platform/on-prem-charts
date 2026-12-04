@@ -1,6 +1,6 @@
 dependencies:
 - name: catalog
   repository: https://nexus.mia-platform.eu/repository/helm-internal/
-  version: 0.3.42-0
-digest: sha256:c2fa97d69212a32610f03538041aa6ef95937472efb0ff49e06e24cbd0b794e1
-generated: "2026-09-17T11:47:25.062895047+02:00"
+  version: 0.5.19
+digest: sha256:f68bcb8c3071af08a2bc483a36a2d0fc77e47194074913909a1b07d2d31635a2
+generated: "2026-12-03T16:50:44.702904+01:00"

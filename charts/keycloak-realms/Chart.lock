@@ -1,6 +1,6 @@
 dependencies:
 - name: keycloak-realm-management
   repository: https://nexus.mia-platform.eu/repository/helm-internal/
-  version: 0.1.35
-digest: sha256:cc2c9d1e990d01007eacec478022f7a374801deac598878dfbe27bf6f8460a8c
-generated: "2026-09-17T09:47:13.086668888+02:00"
+  version: 0.1.55
+digest: sha256:198eef3e8eba5f2c5e5fdb0f5e08b8f2f6593adecfe48a0cecfe2a5f6d2421cf
+generated: "2026-12-04T11:28:29.643271+01:00"

@@ -1,6 +1,6 @@
 dependencies:
 - name: ai-foundry
   repository: https://nexus.mia-platform.eu/repository/helm-internal/
-  version: 0.4.83-0
-digest: sha256:9c41059e3ae39eabfe8956027d676990cbb917bbf3eb77a963b46ebd94f89074
-generated: "2026-09-17T11:40:52.771362945+02:00"
+  version: 0.5.2
+digest: sha256:d7382d4a1a5ad29a8a2cf22e3d7c33ecf5ac9e0c4b8150f296c1d0bd8376bf67
+generated: "2026-12-03T16:50:46.098526+01:00"

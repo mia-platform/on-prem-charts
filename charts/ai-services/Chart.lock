@@ -1,0 +1,6 @@
+dependencies:
+- name: ai-services
+  repository: https://nexus.mia-platform.eu/repository/helm-internal/
+  version: 0.1.1
+digest: sha256:c82ef744ffa8673e5dc2c4a86546fd80591eb7f16087ad1c5d433cb95a79fcc3
+generated: "2026-12-03T16:50:47.930757+01:00"
