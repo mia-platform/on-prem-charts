@@ -90,7 +90,7 @@ All configuration lives under the `ai-foundry` key.
 | `aiFoundryBe.config.langfuseBaseUrl` / `adkBeApp.config.langfuseBaseUrl` | No | Langfuse base URL, read by AI Traces, Insights and the agents' observability tools, with `secrets.aiFoundryBeKeys.langfuseAuthHeader` / `adkBeAppKeys.langfuseAuthHeader` = `Basic base64(publicKey:secretKey)` of the project the collector writes to. See [Prerequisites](20-prerequisites.md#langfuse-observability). |
 | `aiFoundryBe.config.prometheusBaseUrl` / `adkBeApp.config.prometheusBaseUrl` | No | AI Services' Prometheus (`http://prometheus.ai-services.svc.cluster.local`), read by AI Metrics. No credential: it is in-cluster only. |
 
-To have more details on the values you can update, please refer to the [JSON Schema of the AI Foundry chart](https://cdn.mia-platform.eu/runtime/platform/ai-foundry/ai-foundry-helm-chart/0.5.0/values.schema.json).
+To have more details on the values you can update, please refer to the [JSON Schema of the AI Foundry chart](https://cdn.mia-platform.eu/runtime/platform/ai-foundry/ai-foundry-helm-chart/0.5.2/values.schema.json).
 
 ## Secrets
 

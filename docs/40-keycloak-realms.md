@@ -37,7 +37,7 @@ The realm configuration lives in `charts/keycloak-realms/values/prod/`:
 | `production/products.yaml` | `products` | Clients, roles, groups, identity providers, etc. for the `products` realm. |
 | `production/extensibility.yaml` | `extensibility` | Same, for the `extensibility` realm. |
 
-Of each file, you can find more details on the values you can update in the [JSON Schema of the Keycloak Realms chart](https://cdn.mia-platform.eu/runtime/platform/auth/keycloak-realm-management/0.1.54/values.schema.json).
+Of each file, you can find more details on the values you can update in the [JSON Schema of the Keycloak Realms chart](https://cdn.mia-platform.eu/runtime/platform/auth/keycloak-realm-management/0.1.55/values.schema.json).
 
 Since 15.2, `production/products.yaml` enables the `aiServices` product
 (`products.aiServices: true`, `urls.aiServices`), which makes the realm

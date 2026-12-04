@@ -1,5 +1,49 @@
 # Migration Guide
 
+## Migrate from v15.2.0 to v15.2.1
+
+This guide applies to installations already running v15.2.0 of this
+repository's charts. Keycloak is unchanged.
+
+| Chart | Dependency | Values changes |
+|---|---|---|
+| Keycloak Realms (`charts/keycloak-realms`) | `keycloak-realm-management` `0.1.54` → `0.1.55` | None. New `options.consoleCentralizedUserManagement` flag, default `false` (rendered realms are unchanged). |
+| AI Services (`charts/ai-services`) | `ai-services` `0.1.0` → `0.1.1` | None required. Optional: `secretStoreService.config.caCert`. |
+| Home (`charts/services`) | `services` `0.5.1` → `0.5.4` | None. Image bumps only. |
+| Catalog (`charts/catalog`) | `catalog` `0.5.3-2` → `0.5.19` | None required. Optional: `secretStoreService.config.caCert`, `catalogEngine.config.apply.maxBodyBytes`, `catalogWebsite.config.gaMeasurementId`. |
+| AI Foundry (`charts/ai-foundry`) | `ai-foundry` `0.5.0` → `0.5.2` | None required. Optional: `secretStoreService.config.caCert`. |
+| Console (`charts/console`) | `mia-console` `15.2.0-0` → `15.2.0-4` | None. Image bumps (`version-upgrader` `11.2.2-hotfix.0`, `bindings-cleaner` `1.2.3`, `microlc/middleware` `3.4.2`); the Mia Assistant config no longer carries `embeddings`/`vectorStore` when embeddings are not configured. |
+
+**AI gateway key header.** From AI Services `0.1.1`, LiteLLM reads a
+virtual or master key only from the `x-mia-ai-gateway-key` header
+(`x-mia-ai-gateway-key: Bearer sk-…`), on every route: `/v1/*`, the admin
+API and `/mcp`. A key sent in `Authorization`, `x-api-key` or
+`x-litellm-api-key` no longer authenticates. Update any script or external
+client that calls `https://ai-services.<your-domain>/ai-gateway/` directly.
+This header is what lets the new MCP Gateway pass the caller's own
+`Authorization` token through to MCP upstreams.
+
+**Secret store with a private CA.** If your OpenBao/Vault certificate is
+issued by an internal CA, put the PEM bundle in a Secret or ConfigMap in the
+release namespace and set `secretStoreService.config.caCert.secretName` (or
+`.configMapName`) and `.key` (default `ca.crt`) in AI Services, Catalog
+and AI Foundry. Set only one of the two names.
+
+Re-apply the realms first (`make 020_keycloak_realms`, or your own
+keycloak-config-cli run against the newly rendered files). Then upgrade the
+four AI-related charts in the same maintenance window, in the install order:
+AI Services, then Home, then Catalog, then AI Foundry. Console can be
+upgraded at any point. For each Helm chart:
+
+```sh
+helm dependency build charts/<chart>
+helm upgrade --install <release> charts/<chart> \
+  --namespace <namespace> \
+  -f charts/<chart>/values.yaml \
+  -f <your-secrets-values-file> \
+  --rollback-on-failure --timeout 10m
+```
+
 ## Migrate from v15.1.0 to v15.2.0
 
 This guide applies to installations already running v15.1.0 of this

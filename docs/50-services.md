@@ -66,7 +66,7 @@ All configuration lives under the `services` key.
 | `adkBeApp.config.secretStoreBaseUrl` | Yes (with the gateway on) | AI Services URL. The agent reads the tenant's AI gateway key from the secret store there, with the caller's token exchanged for `aiServicesClientId`. The key is minted by AI Foundry, so the homepage agent can call a model only once AI Foundry has created it for the tenant. |
 | `adkBeApp.config.otelExporterOtlpEndpoint` / `otelExporterOtlpProtocol` | No | Overrides the endpoint above for the agent runtime, which exports over OTLP/HTTP: the same collector on port `4318`, `http/protobuf`. Read only while `telemetry.enabled` is `true`. |
 
-To have more details on the values you can update, please refer to the [JSON Schema of the Services chart](https://cdn.mia-platform.eu/runtime/platform/services/services-helm-chart/0.5.1/values.schema.json).
+To have more details on the values you can update, please refer to the [JSON Schema of the Services chart](https://cdn.mia-platform.eu/runtime/platform/services/services-helm-chart/0.5.4/values.schema.json).
 
 ## Secrets
 
