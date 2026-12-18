@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=../../../values.schema.json
+# yaml-language-server: $schema=../../../values.ide.schema.json
 keycloak-realm-management:
   realmId: mia-realm
   realmName: Mia Platform

@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=./values.schema.json
+# yaml-language-server: $schema=./values.ide.schema.json
 catalog:
   url: "https://catalog.mia-platform.test"
 

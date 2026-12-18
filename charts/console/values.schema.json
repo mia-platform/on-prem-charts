@@ -13,9 +13,6 @@
           "type": "string"
         }
       }
-    },
-    "mia-console": {
-      "$ref": "https://cdn.mia-platform.eu/runtime/platform/devops/console-helm-chart/15.2.0-4/values.schema.json"
     }
   }
 }

@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=./values.schema.json
+# yaml-language-server: $schema=./values.ide.schema.json
 ai-foundry:
   url: "https://ai-foundry.mia-platform.test"
   isPaaS: false

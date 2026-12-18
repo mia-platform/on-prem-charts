@@ -1,5 +1,66 @@
 # Migration Guide
 
+## Migrate from v15.2.1 to v15.2.2
+
+This guide applies to installations already running v15.2.1 of this
+repository's charts. Keycloak, AI Services, Home and Console are unchanged.
+
+| Chart | Dependency | Values changes |
+|---|---|---|
+| Keycloak Realms (`charts/keycloak-realms`) | `keycloak-realm-management` `0.1.55` → `0.1.59` | None. With `products.aiFoundry: true` the `ai-foundry-provisioner` client now carries the `ai-foundry-internal-api` audience. New optional `products.consoleNext` (default `false`). |
+| Catalog (`charts/catalog`) | `catalog` `0.5.19` → `0.5.20` | None. Image bumps only (`catalog-engine` `0.12.1`, `catalog-website` `0.8.1`). |
+| AI Foundry (`charts/ai-foundry`) | `ai-foundry` `0.5.2` → `0.5.3` | None required, but read the provisioner note below. New `aiFoundryProvisioner.audience` (default `ai-foundry-internal-api`), `aiFoundryProvisioner.seedRegisteredViaApply` (default `true`), and optional `aiFoundryProvisioner.seedTenantConcurrency` and `seedApplyChunkBytes`. |
+
+**AI Foundry resources lifecycle.** AI Foundry resources (agents, playbooks,
+prompts, skills, tools) now follow a Catalog lifecycle. Existing resources are
+moved to the **Draft** state by the upgrade: review them afterwards and move
+the ones already in use to the right state.
+
+**Provisioner seeding through the Catalog bulk apply.** The values in this
+repository set `catalogUrl`, `aiFoundryBe.config.litellmBaseUrl`,
+`authorizationServer.issuer` and `aiFoundryProvisioner.clientId`, so with the
+default `aiFoundryProvisioner.seedRegisteredViaApply: true` the provisioner
+seeds MCP servers, models and LLM credentials through the Catalog bulk apply.
+Its first pass after the upgrade resets the `metadata.state` of each of these
+items to the one in its manifest: items in `draft` become `published`, and a
+state an administrator chose is reset too. Before upgrading, either run the
+provisioner with `--seed --dry-run` to list the items it would reset, or keep
+the previous behaviour until you have reviewed them:
+
+```yaml
+ai-foundry:
+  aiFoundryProvisioner:
+    seedRegisteredViaApply: false
+```
+
+The bulk apply is used only once the provisioner's token carries the
+`ai-foundry-internal-api` audience, which the 0.1.59 realms add. Until then the
+provisioner keeps the `ai-foundry-be` public routes, so the upgrade order of
+realms and AI Foundry does not break anything.
+
+**Umbrella schemas renamed for Helm 4.** Helm 4 does not resolve the remote
+`$ref` that each umbrella chart's `values.schema.json` pointed to, and refused
+to render the charts. The umbrella schemas are now `values.ide.schema.json`,
+used only by editors through the `yaml-language-server` comment at the top of
+each values file; Helm validates the values against the schema shipped in each
+dependency, with no access to the CDN. Console keeps a local
+`values.schema.json` for its own `bootstrapSuperadmin` values. If your own
+values files point their `$schema` to `values.schema.json`, point them to
+`values.ide.schema.json`.
+
+Re-apply the realms first (`make 020_keycloak_realms`, or your own
+keycloak-config-cli run against the newly rendered files). Then upgrade
+Catalog, then AI Foundry. For each Helm chart:
+
+```sh
+helm dependency build charts/<chart>
+helm upgrade --install <release> charts/<chart> \
+  --namespace <namespace> \
+  -f charts/<chart>/values.yaml \
+  -f <your-secrets-values-file> \
+  --rollback-on-failure --timeout 10m
+```
+
 ## Migrate from v15.2.0 to v15.2.1
 
 This guide applies to installations already running v15.2.0 of this

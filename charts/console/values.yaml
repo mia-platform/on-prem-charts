@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=./values.schema.json
+# yaml-language-server: $schema=./values.ide.schema.json
 # You can use the imageCredentials key to generate a new secret where to store the credentials
 # to download the images from the Mia-Platform Docker Image Hub. The structure is similar to this:
 #

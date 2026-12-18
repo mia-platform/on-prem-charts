@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=./values.schema.json
+# yaml-language-server: $schema=./values.ide.schema.json
 services:
   url: "https://home.mia-platform.test"
 
