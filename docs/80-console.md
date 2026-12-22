@@ -49,6 +49,8 @@ The following configurations lives under the `mia-console` key.
 
 | Field | Required | Description |
 |---|---|---|
+| `centralizedUserManagement.enabled` | No | `false` in this repository. With `true`, the Console users, groups, service accounts and roles move to Administration: see [Console Centralized User Management (Preview)](85-console-centralized-user-management.md). Turn it on only following that page, after the data migration. |
+| `centralizedUserManagement.authzUrl` | Yes if `centralizedUserManagement.enabled` is `true` | The Services (homepage) URL. `console-bff` calls RBAC Management at `<authzUrl>/api`, and `access-control` resolves the caller's context against it. |
 | `configurations.consoleUrl` / `cmsUrl` | Yes | Public URLs for Console and its CMS UI — the `IngressRoute` template derives its `Host()` rules from these, so changing them here is enough. |
 | `configurations.keycloak.protocol` / `host` / `realm` / `extensibilityRealmName` | Yes | Where Console authenticates — must match your [Keycloak](30-keycloak.md)/[Keycloak Realms](40-keycloak-realms.md) setup. |
 | `configurations.redis.hosts` / `username` / `tls` | Yes | Redis connection details (host/port list, auth username, whether to use TLS). |
@@ -58,7 +60,7 @@ The following configurations lives under the `mia-console` key.
 | `configurations.crudEncryption` | No | ⚠️ Left commented out by default, meaning CRUD data is stored **unencrypted at rest** (see [Overview](10-overview.md#settings-not-suitable-for-production)). Not recommended for production — configure a real key provider (the chart supports GCP KMS; requires real GCP infrastructure: project, key ring, service account) before storing real data. |
 | `configurations.assistant` | No | Console's built-in AI assistant. Disabled by default (`enabled: false`) — to enable it, provide your own LLM provider entries in `llms` and, if used, `embeddings` configuration. |
 
-To have more details on the values you can update, please refer to the [JSON Schema of the Console chart](https://cdn.mia-platform.eu/runtime/platform/devops/console-helm-chart/15.1.0/values.schema.json).
+To have more details on the values you can update, please refer to the [JSON Schema of the Console chart](https://cdn.mia-platform.eu/runtime/platform/devops/console-helm-chart/15.2.3-beta.2/values.schema.json).
 
 ## Secrets
 
@@ -95,6 +97,11 @@ generated in this repository via [`charts/console/render_values.sh`](../charts/c
   `redisTokenEncKey`: token/cookie encryption key material.
 - **`extensibilityManagerService.keys.registrarPrivateKey`** — key used by
   Console's extensibility manager to register extensibility clients.
+- **`centralizedUserManagement.secrets`** — `accessControlKeys.privateKey`
+  and `consoleBffKeys.privateKey`: keys of the `console-access-control` and
+  `console-iam` Keycloak clients, read only with
+  `centralizedUserManagement.enabled: true`. This repository reuses the
+  shared `client-private.pem`.
 - **`configurations.assistant.keys`** — `azureLlmApiKey`, `github`: API
   service-account tokens it issues to other products.
   keys for the assistant integration, only meaningful if

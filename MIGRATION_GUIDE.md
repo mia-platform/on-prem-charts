@@ -1,5 +1,53 @@
 # Migration Guide
 
+## Migrate from v15.2.2 to v15.2.3
+
+This guide applies to installations already running v15.2.2 of this
+repository's charts. It covers the charts updated so far for v15.2.3.
+
+| Chart | Dependency | Values changes |
+|---|---|---|
+| Home (`charts/services`) | `services` `0.5.4` → `0.6.0-preview.1` | None required. New top-level `products` map, see below. `consoleCentralizedUserManagement` is now set explicitly to `false`. Image bumps (`homepage` `0.8.5`, `rbac-management` `0.6.0`, `adk-be-app` `0.8.13`). |
+| Console (`charts/console`) | `mia-console` `15.2.0-4` → `15.2.3-beta.2` | None required. New `centralizedUserManagement` block, disabled. |
+
+**Home: products map.** The new top-level `products` map (`ai-foundry`,
+`ai-services`, `authz`, `catalog`, `console`, `flow`) decides which products
+get their built-in authorization resources, system roles, built-in groups and
+service accounts seeded by the seed hooks. Every product is enabled by default
+except Flow: if you use Flow, set `services.products.flow.enabled: true`. The
+seeds never delete, so disabling a product after it was seeded stops
+reconciling its resources but leaves them in place. The default
+`hooks.seedServiceAccounts.data` now also seeds the `console-iam` and
+`ai-foundry` service accounts. Custom service accounts go in the new
+`hooks.seedServiceAccounts.extraData`, which rejects an entry already in
+`data`.
+
+**Console: API gateway.** The `api-gateway` serves the Console and the CMS
+from a single listener and selects the CMS virtual host by the hostname of
+`configurations.cmsUrl`. It now overwrites the request headers it sets, such
+as `miauserid` and `client-type`, instead of appending them to the ones
+received.
+
+**Console Centralized User Management (Preview).** Both charts bring the
+flags of this feature, off in this repository:
+`services.consoleCentralizedUserManagement` and
+`mia-console.centralizedUserManagement.enabled`. Upgrading with them off
+changes nothing in how the Console manages its users. Turning them on needs a
+data migration: follow
+[Console Centralized User Management](docs/85-console-centralized-user-management.md)
+after this upgrade, not during it.
+
+Upgrade Home, then Console. For each Helm chart:
+
+```sh
+helm dependency build charts/<chart>
+helm upgrade --install <release> charts/<chart> \
+  --namespace <namespace> \
+  -f charts/<chart>/values.yaml \
+  -f <your-secrets-values-file> \
+  --rollback-on-failure --timeout 10m
+```
+
 ## Migrate from v15.2.1 to v15.2.2
 
 This guide applies to installations already running v15.2.1 of this

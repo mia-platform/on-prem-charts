@@ -19,6 +19,15 @@ bootstrapSuperadmin:
   firstLoginEmail: 'umberto.toniolo@mia-platform.eu'
 
 mia-console:
+  # Console Centralized User Management (Preview). Keep it disabled unless you
+  # are enabling the feature, following
+  # docs/85-console-centralized-user-management.md. While `enabled` is `false`
+  # the other keys are not read.
+  centralizedUserManagement:
+    enabled: false
+    # The Services (homepage) URL
+    authzUrl: "https://home.mia-platform.test"
+
   configurations:
     consoleUrl: "https://console.mia-platform.test"
     cmsUrl: "https://cms-console.mia-platform.test"

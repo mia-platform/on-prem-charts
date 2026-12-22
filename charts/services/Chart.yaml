@@ -7,5 +7,5 @@ appVersion: 15.2.1
 
 dependencies:
   - name: services
-    version: 0.5.4
+    version: 0.6.0-preview.1
     repository: "https://nexus.mia-platform.eu/repository/helm-internal/"

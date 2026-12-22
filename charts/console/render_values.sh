@@ -80,6 +80,12 @@ jq -n \
             },
             extensibilityManagerService: {
                 keys: { registrarPrivateKey: $privateKey }
+            },
+            centralizedUserManagement: {
+                secrets: {
+                    accessControlKeys: { privateKey: $privateKey },
+                    consoleBffKeys: { privateKey: $privateKey }
+                }
             }
         }
     }' | yq -P > "$OUT"
