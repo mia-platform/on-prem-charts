@@ -3,7 +3,8 @@
 ## Migrate from v15.2.2 to v15.2.3
 
 This guide applies to installations already running v15.2.2 of this
-repository's charts. It covers the charts updated so far for v15.2.3.
+repository's charts. Only Home and Console change; Keycloak, Keycloak Realms,
+AI Services, Catalog and AI Foundry are unchanged.
 
 | Chart | Dependency | Values changes |
 |---|---|---|
@@ -35,7 +36,11 @@ flags of this feature, off in this repository:
 changes nothing in how the Console manages its users. Turning them on needs a
 data migration: follow
 [Console Centralized User Management](docs/85-console-centralized-user-management.md)
-after this upgrade, not during it.
+after this upgrade, not during it. The feature also needs the `authz` product
+in Keycloak Realms (`products.authz: true`, the default in
+[`products.yaml`](charts/keycloak-realms/values/prod/production/products.yaml)):
+if you disabled it, enable it and re-apply the realms before turning the flags
+on.
 
 Upgrade Home, then Console. For each Helm chart:
 

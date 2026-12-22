@@ -49,12 +49,6 @@ The `console-iam` service account is seeded in RBAC Management by
 `hooks.seedServiceAccounts.extraData`, which rejects an entry already in the
 default `data`.
 
-The organization migration (`001-organizations`) is not part of this
-procedure: it moves the Keycloak organizations of the Mia-Platform PaaS into
-RBAC Management. An on-premises installation has only the `default`
-organization, which that migration never changes, and its system roles are
-seeded by the Services chart.
-
 ## Before you start
 
 - Services and Console are on the chart versions of this branch
@@ -63,11 +57,8 @@ seeded by the Services chart.
 - The Services seed hooks are enabled (`seedAuthzResources`,
   `seedSystemRoles`, `seedBuiltinGroups`, `seedServiceAccounts`): they are in
   this repository.
-- For the data migration (`002-console-authz`): Node.js 22.18 or later,
-  `mongosh`, network access to the Console MongoDB, to the RBAC Management
-  PostgreSQL (the `authz` database) and to Keycloak, and a Keycloak client
-  with the client credentials grant and the `realm-management` `view-users`
-  role in the realm of the Console users.
+- For the data migration: the prerequisites listed in
+  [its README](../migrations/v15.2.3/README.md#prerequisites).
 - Plan a maintenance window: between step 2 and step 3 the Console still
   runs its own user management, so changes made to users and roles in that
   window are not migrated.
@@ -88,54 +79,16 @@ system roles, such as Console Super User.
 
 ## Step 2. Migrate the Console data
 
-The `002-console-authz` migration copies the Console users, groups, service
-accounts and role bindings into RBAC Management, and links each Console
-Company to a tenant. It never creates roles: it assigns the ones that step 1
-seeded, so run it only after step 1. Its README lists the connection
-settings (`CONSOLE_MONGODB_URL`, `RBAC_MANAGEMENT_POSTGRES_URL`,
-`KEYCLOAK_URL`, `KEYCLOAK_REALM`, `KEYCLOAK_CLIENT_ID`,
-`KEYCLOAK_CLIENT_SECRET`, `USERS_ISS`, `SA_ISS`), read from a `.env` file
-or from `ENV_FILE=.env.<env>`. Do not set `PAAS`: on-premises, every
-Company goes into the `default` organization.
+The migration in [`migrations/v15.2.3`](../migrations/v15.2.3/README.md)
+copies the Console users, groups, service accounts and role bindings into
+the Services database, and links each Console Company to a tenant. It never
+creates roles: it assigns the ones that step 1 seeded, so run it only after
+step 1.
 
-1. **Back up** the Console `tenants` collection and the RBAC Management
-   tables:
-
-   ```sh
-   make backup ENV_FILE=.env.<env>
-   ```
-
-2. **Generate** the migration. It only reads the databases and Keycloak,
-   and writes `migrations/migration.sql`, `migrations/migration.mongosh.js`,
-   `migrations/migration.mongosh.rollback.js` and `migrations/duplicates.json`
-   (users sharing an email, merged into one principal). Review them.
-
-   ```sh
-   make migration ENV_FILE=.env.<env>
-   ```
-
-3. **Dry-run** the SQL: it runs in one transaction, then rolls back.
-
-   ```sh
-   make apply DRY_RUN=1 ENV_FILE=.env.<env>
-   ```
-
-4. **Apply** the SQL to RBAC Management:
-
-   ```sh
-   make apply ENV_FILE=.env.<env>
-   ```
-
-5. **Apply** the MongoDB part, which writes the tenant of each Company
-   (`externalTenantId`) into the Console `tenants` collection. It needs the
-   tenants created by the SQL, so run it after step 4:
-
-   ```sh
-   mongosh "$CONSOLE_MONGODB_URL" --file migrations/migration.mongosh.js
-   ```
-
-Users that have no Keycloak user yet are created with a placeholder subject
-and are bound to their Keycloak user by email at their first login.
+Follow the [Migration](../migrations/v15.2.3/README.md#migration) section
+of its README: it covers the configuration, the backup, the generation, the
+dry run and the apply. Keep the backup until you have checked the result:
+the [rollback](#rollback) restores it.
 
 ## Step 3. Console: enable centralized mode
 
@@ -191,27 +144,22 @@ Upgrade the release as in [Console](80-console.md#install).
   running, `authorization-service` and `rbac-standalone` are gone.
 - Log in to the Console: the Companies show the same members and roles as
   before. The User Management sections of the CMS are no longer shown.
-- In Home, **Administration**: each Company has its tenant in the
-  `default` organization, with its users, groups and service accounts.
+- In Home, **Administration**: each Company has its tenant, with its users,
+  groups and service accounts.
 
 ## Rollback
 
-1. Restore the backup taken in step 2 (both the Console `tenants`
-   collection and the RBAC Management tables):
-
-   ```sh
-   make restore ENV_FILE=.env.<env>          # reports what it would restore
-   make restore YES=1 ENV_FILE=.env.<env>    # restores it
-   ```
-
-   `FROM=<dir>` picks a backup other than the latest, and
-   `ONLY=mongo|postgres` restores a single database. To undo only the
-   MongoDB part, run
-   `mongosh "$CONSOLE_MONGODB_URL" --file migrations/migration.mongosh.rollback.js`.
-
-2. Upgrade Console with `centralizedUserManagement.enabled: false`. The
+1. Upgrade Console with `centralizedUserManagement.enabled: false`. The
    version upgrader removes the `ENABLE_CENTRALIZED_USER_MANAGEMENT` feature,
-   and the chart deploys the previous authorization services again.
+   and the chart deploys the previous authorization services again. The
+   migration never changes the Console user management data, so the Console
+   finds it as it was before step 2. Changes made in centralized mode are not
+   carried back.
+2. Roll back the data as described in the
+   [Rollback](../migrations/v15.2.3/README.md#rollback) section of the
+   migration README. The RBAC Management data is shared with the other
+   products: restoring it from the backup loses every change made after the
+   backup, so restore it only right after the migration.
 3. Upgrade Services with `consoleCentralizedUserManagement: false`. The
    seeds never delete, so the Console roles seeded in step 1 stay in RBAC
    Management, unused.
