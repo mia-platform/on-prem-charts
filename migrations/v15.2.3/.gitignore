@@ -1,0 +1,12 @@
+.vscode/
+.idea/
+.nvim.lua
+
+/node_modules
+/migrations/
+# backups hold real user data
+/.bck/
+
+.env
+.env.*
+!.env.example

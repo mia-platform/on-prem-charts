@@ -2,6 +2,12 @@
 services:
   url: "https://home.mia-platform.test"
 
+  # Console Centralized User Management (Preview). Keep it `false` unless you
+  # are enabling the feature: set it to `true` together with the Console
+  # `centralizedUserManagement` block, following
+  # docs/85-console-centralized-user-management.md.
+  consoleCentralizedUserManagement: false
+
   hooks:
     postgresConnectivityCheck:
       enabled: true

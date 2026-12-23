@@ -1,0 +1,4 @@
+{
+  "$comment": "What the mongosh migration writes in the Console MongoDB: each company document gets the rbac-management tenant slug in 'field'. Nothing else is written: the company tenantId referenced all over the Console, users and every user-related collection are left untouched.",
+  "tenant": { "collection": "tenants", "key": "tenantId", "field": "externalTenantId" }
+}

@@ -15,7 +15,8 @@ the configuration reference.
 7. [Catalog](60-catalog.md)
 8. [AI Foundry](70-ai-foundry.md)
 9. [Console](80-console.md)
-10. [Troubleshooting](90-troubleshooting.md)
+10. [Console Centralized User Management (Preview)](85-console-centralized-user-management.md)
+11. [Troubleshooting](90-troubleshooting.md)
 
 ## How to read this
 
