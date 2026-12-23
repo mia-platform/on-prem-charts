@@ -19,7 +19,7 @@ The migration moves the Console user management, stored in the Console MongoDB, 
 
 Roles are never created or changed. The Console roles are assigned as the roles the Services chart seeds in RBAC Management, looked up by name.
 
-In MongoDB, only one field is written: `externalTenantId`, the RBAC Management tenant slug, on each document of the `tenants` collection. See [backfill.mongodb.md](./backfill.mongodb.md).
+In MongoDB, only one field is written: `externalTenantId`, the RBAC Management tenant slug, on each document of the `tenants` collection. Every other collection, including users, groups, roles and bindings, is left unchanged.
 
 ## Prerequisites
 
