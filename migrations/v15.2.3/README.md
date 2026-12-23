@@ -26,7 +26,8 @@ In MongoDB, only one field is written: `externalTenantId`, the RBAC Management t
 - Node.js 22.18 or later. The TypeScript sources run directly, with no build step.
 - `mongosh`.
 - Network access to the Console MongoDB, the RBAC Management PostgreSQL and the Keycloak admin API.
-- The Console roles seeded in RBAC Management: step 1 of [Console Centralized User Management](../../docs/85-console-centralized-user-management.md#step-1-services-seed-the-console-roles), with the Services seed jobs completed. The migration assigns those roles: if one is missing, the SQL fails and nothing is written.
+- The Console roles seeded in RBAC Management: step 1 of [Console Centralized User Management](../../docs/85-console-centralized-user-management.md#step-1-services-seed-the-console-roles), with the Services seed jobs completed. The migration assigns those roles and never creates them: a role missing when the migration is generated is skipped, and the users are migrated without it.
+- The Console product enabled in Home, under **Administration → Settings** (only an Organization Admin can change it): if it is disabled, RBAC Management ignores every Console permission, and the migrated users have no access.
 - A Keycloak client with the client credentials grant and the `realm-management` `view-users` role on the realm of the Console users. The migration only reads Keycloak.
 
 ## Configuration
@@ -81,7 +82,7 @@ The PostgreSQL schema defaults to `rbac_management_backend`. Change it with `ARG
    | `duplicates.json` | Console users sharing an email, merged into one principal |
    | `migration.log` | the full log |
 
-   Users are matched to existing principals by email. A new user gets as subject the id of the Keycloak user with the same email. A user with no Keycloak user gets a placeholder subject (`__SUBJECT_PLACEHOLDER__:<slug>`) and `managed_by = 'paas-migration/002'`: RBAC Management binds it at its first login, by email.
+   Users are matched to existing principals by email. A new user gets as subject the id of the Keycloak user with the same email. A user with no Keycloak user gets a placeholder subject (`__SUBJECT_PLACEHOLDER__:<slug>`) and `managed_by = 'paas-migration/002'`: RBAC Management binds it at its first login, by email. The email must be verified in Keycloak (`email_verified` claim set to `true`), otherwise the user is not bound and does not get the migrated roles.
 
 5. **Review the output.** Read `migration.sql`, in particular the `skipped` section at its end: it lists everything not carried over (for example bindings on a deleted company, or roles missing from RBAC Management). Check `duplicates.json` for users merged by email.
 

@@ -57,6 +57,9 @@ default `data`.
 - The Services seed hooks are enabled (`seedAuthzResources`,
   `seedSystemRoles`, `seedBuiltinGroups`, `seedServiceAccounts`): they are in
   this repository.
+- `services.products.console.enabled` is not set to `false` in
+  `charts/services/values.yaml` (the chart default is `true`): otherwise
+  step 1 does not seed the Console roles.
 - For the data migration: the prerequisites listed in
   [its README](../migrations/v15.2.3/README.md#prerequisites).
 - Plan a maintenance window: between step 2 and step 3 the Console still
@@ -74,8 +77,18 @@ services:
 
 Upgrade the release as in [Services](50-services.md#install). Check that the
 `services-seed-authz-sql-job`, `services-seed-system-roles-sql-job` and
-`services-seed-builtin-groups-sql-job` hook jobs complete: in Home, **Administration → System Roles** now lists the Console
-system roles, such as Console Super User.
+`services-seed-builtin-groups-sql-job` hook jobs complete, then check in Home:
+
+- **Administration → Settings**: the Console product is enabled. If it is
+  not, an Organization Admin can enable it there. With `hooks.seedData`
+  enabled, as in this repository, every Services upgrade replaces the product
+  settings with the ones in `hooks.seedData.configurations`: if you use that
+  hook, enable Console there too, or the change made in Home is lost;
+- **Administration → System Roles** lists the Console system roles, such as
+  Console Super User.
+
+Do not go on to step 2 if one of the two is missing: the migration does not
+check them, and the users would be migrated without access to the Console.
 
 ## Step 2. Migrate the Console data
 
