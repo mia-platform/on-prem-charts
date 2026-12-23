@@ -1,6 +1,6 @@
 dependencies:
 - name: mia-console
   repository: https://nexus.mia-platform.eu/repository/helm-internal/
-  version: 15.1.0
-digest: sha256:884bac6f8a55bec081a60751e4b9c2375e9e19031118285c57075ac429d15a5c
-generated: "2026-09-17T09:56:02.399270598+02:00"
+  version: 15.2.0-4
+digest: sha256:8ca0a664a69d49326cd6aeeaae57864f6c91af79fcc7b90297076d9134279bff
+generated: "2026-12-04T11:28:24.48615+01:00"

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft-04/schema#",
+  "allOf": [
+    {
+      "$ref": "./values.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "mia-console": {
+          "$ref": "https://cdn.mia-platform.eu/runtime/platform/devops/console-helm-chart/15.2.3-beta.2/values.schema.json"
+        }
+      }
+    }
+  ]
+}

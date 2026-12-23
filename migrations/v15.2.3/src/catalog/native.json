@@ -1,0 +1,580 @@
+{
+  "$comment": "Native Console authorization entities, as provisioned by 'console-version-upgrader' (permissions, roles) plus the installation-wide groups (no tenantId). Generated from the console-test MongoDB; the migration reads it statically. Roles granting a permission with a 'root' segment, and every group here, become system roles.",
+  "nativeCreator": "console-version-upgrader",
+  "permissions": [
+    {
+      "id": "console.company.auditlogs.view",
+      "description": "View Audit Logs of a Company"
+    },
+    {
+      "id": "console.company.cluster.connection.view",
+      "description": "See connection details of the clusters of the Company"
+    },
+    {
+      "id": "console.company.cluster.manage",
+      "description": "Manage clusters of the Company"
+    },
+    {
+      "id": "console.company.cluster.view",
+      "description": "See clusters of the Company"
+    },
+    {
+      "id": "console.company.configuration.views.manage",
+      "description": "Manage Company Views in Design Overview"
+    },
+    {
+      "id": "console.company.delete",
+      "description": "Delete a Company"
+    },
+    {
+      "id": "console.company.details.update",
+      "description": "Edit Project information"
+    },
+    {
+      "id": "console.company.extensions.activate",
+      "description": "Enable an extension within the ones available in the Company"
+    },
+    {
+      "id": "console.company.extensions.manage",
+      "description": "Manage available extensions for a Company"
+    },
+    {
+      "id": "console.company.extensions.view",
+      "description": "View available extension in a Company"
+    },
+    {
+      "id": "console.company.feature-activation.manage",
+      "description": "Enable feature preview for the Company"
+    },
+    {
+      "id": "console.company.marketplace.manage",
+      "description": "Manage Marketplace resources owned exclusively by the Company"
+    },
+    {
+      "id": "console.company.project.configuration.update",
+      "description": "Commit changes on all the Project configurations of this Company"
+    },
+    {
+      "id": "console.company.project.configuration.version.delete",
+      "description": "Delete the configuration versions of all the Projects of this Company"
+    },
+    {
+      "id": "console.company.project.create",
+      "description": "Create a new Project in the Company"
+    },
+    {
+      "id": "console.company.project.delete",
+      "description": "Delete the Projects of a specific Company"
+    },
+    {
+      "id": "console.company.project.details.update",
+      "description": "Edit the information of the Projects of the Company"
+    },
+    {
+      "id": "console.company.project.environment.dashboard.manage",
+      "description": "Manage dashboards on all the Project of this Company"
+    },
+    {
+      "id": "console.company.project.environment.deploy.trigger",
+      "description": "Trigger deploy on all the Environments of all the Projects of this Company"
+    },
+    {
+      "id": "console.company.project.environment.k8s.job.create",
+      "description": "Create Jobs on any Environment of any Project of this Company"
+    },
+    {
+      "id": "console.company.project.environment.k8s.job.delete",
+      "description": "Delete Jobs on any Environment of any Project of this Company"
+    },
+    {
+      "id": "console.company.project.environment.k8s.pod.delete",
+      "description": "Restart pods on all the Environments of all the Projects of this Company"
+    },
+    {
+      "id": "console.company.project.environment.manage",
+      "description": "Add, edit and delete environments in the Company"
+    },
+    {
+      "id": "console.company.project.environment.view",
+      "description": "View all the Environments in all the Projects of this Company"
+    },
+    {
+      "id": "console.company.project.feature-activation.manage",
+      "description": "Enable feature preview for each Project in the Company"
+    },
+    {
+      "id": "console.company.project.secreted-variables.manage",
+      "description": "Manage secreted environment variables for all the Projects of this Company"
+    },
+    {
+      "id": "console.company.project.service.repository.create",
+      "description": "Create a service repository for all the Projects of this Company"
+    },
+    {
+      "id": "console.company.project.users.manage",
+      "description": "Manage identities of all the Projects of this Company"
+    },
+    {
+      "id": "console.company.project.view",
+      "description": "View all Projects in this Company"
+    },
+    {
+      "id": "console.company.project.webhooks.manage",
+      "description": "Add, edit and delete webhook subscriptions within the Company scope"
+    },
+    {
+      "id": "console.company.providers.manage",
+      "description": "Manage Company providers"
+    },
+    {
+      "id": "console.company.providers.view",
+      "description": "View Company providers"
+    },
+    {
+      "id": "console.company.templates.manage",
+      "description": "Manage all Project templates of the Company"
+    },
+    {
+      "id": "console.company.users.manage",
+      "description": "Manage identities of this Company"
+    },
+    {
+      "id": "console.company.view",
+      "description": "View Company basic information"
+    },
+    {
+      "id": "console.company.webhooks.manage",
+      "description": "Add, edit and delete webhook subscriptions within the Company scope"
+    },
+    {
+      "id": "console.company.webhooks.view",
+      "description": "View webhook subscriptions within the Company scope"
+    },
+    {
+      "id": "console.environment.dashboard.manage",
+      "description": "Manage dashboards on this specific Environment"
+    },
+    {
+      "id": "console.environment.deploy.trigger",
+      "description": "Trigger deploy on this specific Environment"
+    },
+    {
+      "id": "console.environment.k8s.job.create",
+      "description": "Create Jobs on this specific Environment"
+    },
+    {
+      "id": "console.environment.k8s.job.delete",
+      "description": "Delete Jobs on this specific Environment"
+    },
+    {
+      "id": "console.environment.k8s.pod.delete",
+      "description": "Restart pods on this specific Environment"
+    },
+    {
+      "id": "console.environment.view",
+      "description": "View this Environment of the Project"
+    },
+    {
+      "id": "console.project.configuration.update",
+      "description": "Commit changes on Project configuration"
+    },
+    {
+      "id": "console.project.configuration.version.delete",
+      "description": "Delete the configuration versions of a Project"
+    },
+    {
+      "id": "console.project.delete",
+      "description": "Delete a Project"
+    },
+    {
+      "id": "console.project.details.update",
+      "description": "Edit Project information"
+    },
+    {
+      "id": "console.project.environment.dashboard.manage",
+      "description": "Manage dashboards on any Project Environment"
+    },
+    {
+      "id": "console.project.environment.deploy.trigger",
+      "description": "Trigger deploy on any Environment of this Project"
+    },
+    {
+      "id": "console.project.environment.k8s.job.create",
+      "description": "Create Jobs on any Project Environment"
+    },
+    {
+      "id": "console.project.environment.k8s.job.delete",
+      "description": "Delete Jobs on any Project Environment"
+    },
+    {
+      "id": "console.project.environment.k8s.pod.delete",
+      "description": "Restart pods on any Project Environment"
+    },
+    {
+      "id": "console.project.environment.manage",
+      "description": "Add, edit and delete environments of a Project in the Company"
+    },
+    {
+      "id": "console.project.environment.view",
+      "description": "View all Environments of this Project"
+    },
+    {
+      "id": "console.project.feature-activation.manage",
+      "description": "Enable feature preview for a specific Project"
+    },
+    {
+      "id": "console.project.secreted-variables.manage",
+      "description": "Manage secreted environment variables"
+    },
+    {
+      "id": "console.project.service.repository.create",
+      "description": "Create a service repository for this Project"
+    },
+    {
+      "id": "console.project.users.manage",
+      "description": "Manage identities for this Project"
+    },
+    {
+      "id": "console.project.view",
+      "description": "View Project basic information"
+    },
+    {
+      "id": "console.project.webhooks.manage",
+      "description": "Delete a webhook subscriptions within the Project scope"
+    },
+    {
+      "id": "console.root.all.view",
+      "description": "Read all companies, projects and user role information on any Company"
+    },
+    {
+      "id": "console.root.assistant.manage",
+      "description": "Manage Mia-Assistant data"
+    },
+    {
+      "id": "console.root.company.create",
+      "description": "Create new Companies"
+    },
+    {
+      "id": "console.root.company.delete",
+      "description": "Delete any existing Company"
+    },
+    {
+      "id": "console.root.features.manage",
+      "description": "Manage existing features and activations"
+    },
+    {
+      "id": "console.root.licenses.manage",
+      "description": "Manage Company license data"
+    },
+    {
+      "id": "console.root.licenses.view",
+      "description": "View Companies license data"
+    },
+    {
+      "id": "console.root.marketplace.manage",
+      "description": "Add, edit and delete Marketplace Resources at any scope"
+    },
+    {
+      "id": "console.root.project.create",
+      "description": "Create a Project in any Company"
+    },
+    {
+      "id": "console.root.project.delete",
+      "description": "Delete a Project in any company"
+    },
+    {
+      "id": "console.root.project.details.update",
+      "description": "Update details of any Project"
+    },
+    {
+      "id": "console.root.serviceaccount.manage",
+      "description": "Manage Service Account in the whole installation"
+    },
+    {
+      "id": "console.root.templates.manage",
+      "description": "Manage Project templates of any Company"
+    },
+    {
+      "id": "console.root.user.bind",
+      "description": "Manage bindings for any user"
+    },
+    {
+      "id": "console.root.user.manage",
+      "description": "Full user management on the Console installation"
+    },
+    {
+      "id": "console.root.view",
+      "description": "View any resource in this Console installation"
+    },
+    {
+      "id": "console.root.webhooks.manage",
+      "description": "Add, edit and delete webhook subscriptions at any scope"
+    },
+    {
+      "id": "console.root.webhooks.view",
+      "description": "View webhook subscriptions at any scope"
+    },
+    {
+      "id": "marketplace.company.files.manage",
+      "description": "Manage Marketplace files owned exclusively by the Company"
+    },
+    {
+      "id": "marketplace.company.resources.manage",
+      "description": "Manage Marketplace resources owned exclusively by the Company"
+    },
+    {
+      "id": "marketplace.company.resources.view",
+      "description": "View all the Marketplace resources of the Company"
+    },
+    {
+      "id": "marketplace.root.manage",
+      "description": "Add, edit and delete Marketplace Resources at any scope"
+    }
+  ],
+  "roles": [
+    {
+      "id": "company-owner",
+      "title": "Company Owner",
+      "description": "A Company Owner has the ability to manage Company users and has full administrative capabilities on all the Projects (and Runtime Environments) within the Company",
+      "permissions": [
+        "console.company.auditlogs.view",
+        "console.company.cluster.connection.view",
+        "console.company.cluster.manage",
+        "console.company.cluster.view",
+        "console.company.configuration.views.manage",
+        "console.company.delete",
+        "console.company.details.update",
+        "console.company.extensions.activate",
+        "console.company.extensions.manage",
+        "console.company.extensions.view",
+        "console.company.feature-activation.manage",
+        "console.company.project.configuration.update",
+        "console.company.project.configuration.version.delete",
+        "console.company.project.create",
+        "console.company.project.delete",
+        "console.company.project.details.update",
+        "console.company.project.environment.dashboard.manage",
+        "console.company.project.environment.deploy.trigger",
+        "console.company.project.environment.k8s.job.create",
+        "console.company.project.environment.k8s.job.delete",
+        "console.company.project.environment.k8s.pod.delete",
+        "console.company.project.environment.manage",
+        "console.company.project.environment.view",
+        "console.company.project.feature-activation.manage",
+        "console.company.project.secreted-variables.manage",
+        "console.company.project.service.repository.create",
+        "console.company.project.users.manage",
+        "console.company.project.view",
+        "console.company.project.webhooks.manage",
+        "console.company.providers.manage",
+        "console.company.providers.view",
+        "console.company.templates.manage",
+        "console.company.users.manage",
+        "console.company.view",
+        "console.company.webhooks.manage",
+        "console.company.webhooks.view",
+        "marketplace.company.files.manage",
+        "marketplace.company.resources.manage",
+        "marketplace.company.resources.view"
+      ]
+    },
+    {
+      "id": "console-super-user",
+      "title": "Console Super User",
+      "description": "A Super User can be used only by Backoffice users to manage administration tasks. Can manage company and view all the data.",
+      "permissions": [
+        "console.root.company.create",
+        "console.root.company.delete",
+        "console.root.features.manage",
+        "console.root.project.create",
+        "console.root.project.delete",
+        "console.root.project.details.update",
+        "console.root.serviceaccount.manage",
+        "console.root.templates.manage",
+        "console.root.user.bind",
+        "console.root.view",
+        "console.root.webhooks.manage",
+        "console.root.webhooks.view",
+        "marketplace.root.manage"
+      ]
+    },
+    {
+      "id": "developer",
+      "title": "Developer",
+      "description": "A Developer can edit the Project configuration and modify only the specific Runtime Environments it is bound to",
+      "permissions": [
+        "console.company.cluster.view",
+        "console.company.extensions.view",
+        "console.company.project.configuration.update",
+        "console.company.project.environment.view",
+        "console.company.project.service.repository.create",
+        "console.company.project.view",
+        "console.company.providers.view",
+        "console.company.view",
+        "console.project.configuration.update",
+        "console.project.environment.view",
+        "console.project.service.repository.create",
+        "console.project.view",
+        "marketplace.company.resources.view"
+      ]
+    },
+    {
+      "id": "guest",
+      "title": "Guest",
+      "description": "A Guest has restricted access on data and can only view basic information of resources it is assigned to",
+      "permissions": [
+        "console.company.cluster.view",
+        "console.company.extensions.view",
+        "console.company.providers.view",
+        "console.company.view",
+        "console.project.view",
+        "marketplace.company.resources.view"
+      ]
+    },
+    {
+      "id": "maintainer",
+      "title": "Maintainer",
+      "description": "A Maintainer can edit the Project configuration and all of its Runtime Environments",
+      "permissions": [
+        "console.company.cluster.view",
+        "console.company.extensions.view",
+        "console.company.project.configuration.update",
+        "console.company.project.environment.deploy.trigger",
+        "console.company.project.environment.k8s.job.create",
+        "console.company.project.environment.k8s.job.delete",
+        "console.company.project.environment.k8s.pod.delete",
+        "console.company.project.environment.view",
+        "console.company.project.service.repository.create",
+        "console.company.project.view",
+        "console.company.providers.view",
+        "console.company.view",
+        "console.environment.deploy.trigger",
+        "console.environment.k8s.job.create",
+        "console.environment.k8s.job.delete",
+        "console.environment.k8s.pod.delete",
+        "console.environment.view",
+        "console.project.configuration.update",
+        "console.project.environment.deploy.trigger",
+        "console.project.environment.k8s.job.create",
+        "console.project.environment.k8s.job.delete",
+        "console.project.environment.k8s.pod.delete",
+        "console.project.environment.view",
+        "console.project.service.repository.create",
+        "console.project.view",
+        "marketplace.company.resources.view"
+      ]
+    },
+    {
+      "id": "project-admin",
+      "title": "Project Administrator",
+      "description": "A Project Administrator is able to manage users and the whole Project it is assigned to, thus being able to perform any actions on all the Runtime Environments of the Project, too",
+      "permissions": [
+        "console.company.cluster.view",
+        "console.company.configuration.views.manage",
+        "console.company.extensions.view",
+        "console.company.project.configuration.update",
+        "console.company.project.configuration.version.delete",
+        "console.company.project.delete",
+        "console.company.project.details.update",
+        "console.company.project.environment.dashboard.manage",
+        "console.company.project.environment.deploy.trigger",
+        "console.company.project.environment.k8s.job.create",
+        "console.company.project.environment.k8s.job.delete",
+        "console.company.project.environment.k8s.pod.delete",
+        "console.company.project.environment.manage",
+        "console.company.project.environment.view",
+        "console.company.project.feature-activation.manage",
+        "console.company.project.secreted-variables.manage",
+        "console.company.project.service.repository.create",
+        "console.company.project.users.manage",
+        "console.company.project.view",
+        "console.company.providers.view",
+        "console.company.view",
+        "console.project.configuration.update",
+        "console.project.configuration.version.delete",
+        "console.project.delete",
+        "console.project.details.update",
+        "console.project.environment.dashboard.manage",
+        "console.project.environment.deploy.trigger",
+        "console.project.environment.k8s.job.create",
+        "console.project.environment.k8s.job.delete",
+        "console.project.environment.k8s.pod.delete",
+        "console.project.environment.manage",
+        "console.project.environment.view",
+        "console.project.feature-activation.manage",
+        "console.project.secreted-variables.manage",
+        "console.project.service.repository.create",
+        "console.project.users.manage",
+        "console.project.view",
+        "console.project.webhooks.manage",
+        "marketplace.company.files.manage",
+        "marketplace.company.resources.manage",
+        "marketplace.company.resources.view"
+      ]
+    },
+    {
+      "id": "reporter",
+      "title": "Reporter",
+      "description": "A Reporter can view Project configurations and Runtime Environments",
+      "permissions": [
+        "console.company.cluster.view",
+        "console.company.extensions.view",
+        "console.company.project.environment.view",
+        "console.company.project.view",
+        "console.company.providers.view",
+        "console.company.view",
+        "console.environment.view",
+        "console.project.environment.view",
+        "console.project.view",
+        "marketplace.company.resources.view"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "name": "__console_ai_analyst",
+      "title": "Console AI analyst",
+      "description": "Backoffice group for AI analysts"
+    },
+    {
+      "name": "cmsmenu_admin",
+      "title": "CMS menu admin",
+      "description": null
+    },
+    {
+      "name": "console_cms",
+      "title": "Console CMS",
+      "description": "The group to access to the console cms"
+    },
+    {
+      "name": "manage_licenses",
+      "title": "Manage licenses",
+      "description": null
+    },
+    {
+      "name": "manage_projects_configurations",
+      "title": "Manage projects configurations",
+      "description": null
+    },
+    {
+      "name": "manage_user_feedback",
+      "title": "Manage user feedback",
+      "description": "used to handle user feedback section"
+    },
+    {
+      "name": "manage_users",
+      "title": "Manage users",
+      "description": null
+    },
+    {
+      "name": "marketplace_admin",
+      "title": "Marketplace admin",
+      "description": "Administrator for the marketplace, it replaces the marketplace_cms as it has been removed in favor of using the Company Software Catalog and miactl"
+    },
+    {
+      "name": "preview",
+      "title": "Preview",
+      "description": null
+    }
+  ]
+}
